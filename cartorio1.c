@@ -1,11 +1,11 @@
-#include <stdio.h>	//biblioteca de comunicaÁao com o usuario
-#include <stdlib.h>	//biblioteca de alocaÁao de espaÁo em memoria.
-#include <locale.h>	//biblioteca de alocaÁoes de texto por regiao.
+#include <stdio.h>	//biblioteca de comunica√ßao com o usuario
+#include <stdlib.h>	//biblioteca de aloca√ßao de espa√ßo em memoria.
+#include <locale.h>	//biblioteca de aloca√ßoes de texto por regiao.
 #include <string.h>	//biblioteca responsavel por cuidar das string.
 
 int registro()
 {
-	char arquivo[40];// char e a memoria onde È guardada a informaÁao..
+	char arquivo[40];// char e a memoria onde √© guardada a informa√ßao..
 	char cpf[40];
 	char nome[40];
 	char sobrenome[40];
@@ -66,19 +66,19 @@ int consulta()
 	char conteudo[200];
 	
 	printf("digite o CPF a ser consultado: ");// aparece para o usuario
-	scanf("%S",cpf);
+	scanf("%s",cpf);
 	
 	FILE *file;
 	file = fopen(cpf,"r");// pede para abrir o arquivo referente entre conchetes.
 	
-	if(file==NULL)	// quando a informÁao nao existe aparecer a mensagem abaixo.
+	if(file==NULL)	// quando a inform√ßao nao existe aparecer a mensagem abaixo.
 	{
-		printf(" n„o foi possivel abrir o arquivo, nao localizado!.\n");
+		printf(" n√£o foi possivel abrir o arquivo, nao localizado!.\n");
 	}
 	
 	while(fgets(conteudo,200,file) !=NULL)// fala o conteudo dos dados
 	{
-		printf("\nEssas s„o as informaÁıe do usuario:");
+		printf("\nEssas s√£o as informa√ß√µe do usuario:");
 		printf("%s", conteudo);
 		printf("\n\n");	
 	}
@@ -86,16 +86,16 @@ int consulta()
 	system("pause");// serve para pausar a mensagem para o usuario ler.
 }
 
-int deletar()//funÁao dletar.
+int deletar()//fun√ßao dletar.
 {
- 	char cpf[40];// "char" È onde esta guardada a informaÁao.
+ 	char cpf[40];// "char" √© onde esta guardada a informa√ßao.
 	 printf("digite o cpf a ser deletado:");
 	 scanf("%s", cpf);// ler o arquivo.
 	 
-	 remove(cpf);// "remove" È a funÁao que deleta.
+	 remove(cpf);// "remove" √© a fun√ßao que deleta.
 	 
-	 FILE *file;// "file È igual a file"  ou seja, ela fala que informaÁao buscar.
-	 file=open(cpf,"r");
+	 FILE * file;// "file √© igual a file"  ou seja, ela fala que informa√ßao buscar.
+	 file = fopen(cpf,"r");
 	 
 	 if(file==NULL)
 	 {
@@ -108,52 +108,65 @@ int deletar()//funÁao dletar.
 
 int main()
 {
-	int opcao=0; // definindo vari·veis.
-	int laco=1;
+	int  opcao=0; // definindo vari√°veis.
+	int  laco=1;
+	char senhadigitada[] = "a";
+	int  comparacao;
 	
-	for (laco=1;laco=1;)// forma de lupin para voltar o programa.
-	{
-		system("cls");
-	
-		setlocale(LC_ALL, "portuguese"); // definindo linguagem
-	
-		printf( "###  cartÛrio da ebac  ###\n\n" ); // inicio do menu
-		printf("escolha a opÁ„o desejada do menu:\n\n");
-		printf("\t1 - registrar nomes:\n");
-		printf("\t2 - consulta nomes:\n");
-		printf("\t3 - deletar nomes:\n\n");
-		printf("\t3 - sair do sistema\n\n");
-		printf("opÁ„o:"); // fim do menu
-
-		scanf("%d", &opcao); // armazenando a escolha do usuario
-	
-		system("cls");
+		printf( "###  cart√≥rio da ebac  ###\n\n" );
+		printf("login de administrador!\n\nDigite sua senha:");
+		scanf("%s",senhadigitada);
 		
-		switch(opcao)// inicio da seleÁao.
+		comparacao = strcmp(senhadigitada, "admin");
+		
+		if(comparacao == 0) 
 		{
-			case 1:
-			registro();
-			break;// break serve como um modo de espera ate ser inserido uma funÁao.
+			system("cls");
+			for (laco=1;laco=1;)// forma de lupin para voltar o programa.
+				{
+				system("cls");
+	
+				setlocale(LC_ALL, "portuguese"); // definindo linguagem
+	
+				printf( "###  cart√≥rio da ebac  ###\n\n" ); // inicio do menu
+				printf("escolha a op√ß√£o desejada do menu:\n\n");
+				printf("\t1 - registrar nomes:\n");
+				printf("\t2 - consulta nomes:\n");
+				printf("\t3 - deletar nomes:\n\n");
+				printf("\t4 - sair do sistema\n\n");
+				printf("op√ß√£o:"); // fim do menu
+
+				scanf("%d", &opcao); // armazenando a escolha do usuario
+	
+				system("cls");
+		
+				switch(opcao)// inicio da sele√ßao.
+				{
+					case 1:
+					registro();
+					break;// break serve como um modo de espera ate ser inserido uma fun√ßao.
+					
+					case 2:
+					consulta();
+					break;
 			
-			case 2:
-			consulta();
-			break;
+					case 3:
+					deletar();
+					break;
 			
-			case 3:
-			deletar();
-			break;
+					case 4:
+					printf("obrigado por utilizar o sistema\n");
+					return 0;
+					break;
 			
-			case 4:
-			printf("obrigado por utilizar o sistema\n");
-			return 0;
-			break;
-			
-			default:
-			printf("essa opcao nao existe!\n");
-			system("pause");
-			break;	
-			// fim da seleÁao
+					default:
+					printf("essa opcao nao existe!\n");
+					system("pause");
+					break;		// fim da sele√ßao
+				}
+			}
 		}
-	}
+		else
+		printf("senha incorreta");
 	
 }
