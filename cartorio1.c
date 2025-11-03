@@ -17,8 +17,8 @@ int registro()
 	strcpy(arquivo,cpf);		// responsavel por copiar os valores das string.
 	
 	FILE *file; 				// cira o arquivo .
-	file  = fopen(arquivo,"w");	// cria o arqivo e o "w" significa escrever
-	fprintf(file,cpf);			// salvo o valor da variavel
+	file  = fopen(arquivo,"w");	// cria o arqivo e o "w" de write significa escrever
+	fprintf(file, "%s", cpf);			// salvo o valor da variavel
 	fclose(file);				// fecha o arquivo
 	
 	file = fopen(arquivo,"a"); 
@@ -29,7 +29,7 @@ int registro()
 	scanf("%s",nome);
 	
 	file = fopen(arquivo,"a");
-	fprintf(file,nome);
+	fprintf(file, "%s", nome);
 	fclose(file);               
 	
 	file = fopen(arquivo,"a");
@@ -40,7 +40,7 @@ int registro()
 	scanf("%s",sobrenome);
 	
 	file = fopen(arquivo,"a");// pedindo para abrir o arquivo.
-	fprintf(file,sobrenome);
+	fprintf(file, "%s", sobrenome);
 	fclose(file);
 	
 	file = fopen(arquivo,"a");
@@ -51,7 +51,7 @@ int registro()
 	scanf("%s",cargo);
 	
 	file = fopen(arquivo,"a");
-	fprintf(file, cargo);
+	fprintf(file, "%s", cargo);
 	fclose(file);
 	
 	
@@ -88,22 +88,21 @@ int consulta()
 
 int deletar()//funçao dletar.
 {
- 	char cpf[40];// "char" é onde esta guardada a informaçao.
-	 printf("digite o cpf a ser deletado:");
-	 scanf("%s", cpf);// ler o arquivo.
+	char cpf[40];// "char" é onde esta guardada a informaçao.
+	printf("digite o cpf a ser deletado:");
+	scanf("%s", cpf);// ler o arquivo.
 	 
-	 remove(cpf);// "remove" é a funçao que deleta.
+	remove(cpf);// "remove" é a funçao que deleta.
 	 
-	 FILE * file;// "file é igual a file"  ou seja, ela fala que informaçao buscar.
-	 file = fopen(cpf,"r");
+	FILE * file;// "file é igual a file"  ou seja, ela fala que informaçao buscar.
+	file = fopen(cpf,"r");
 	 
-	 if(file==NULL)
-	 {
-	 	printf("esse usuario nao existe");
-	 	system("pause");
-
-	 }
-	 }
+	if(file==NULL)
+	{
+		printf("esse usuario nao existe");
+		system("pause");
+	}
+}
 
 
 int main()
@@ -113,21 +112,22 @@ int main()
 	char senhadigitada[] = "a";
 	int  comparacao;
 	
+	// Looping ppara exibição da tela inicial (p/ colocar a senha)
+	do {
 		printf( "###  cartório da ebac  ###\n\n" );
 		printf("login de administrador!\n\nDigite sua senha:");
 		scanf("%s",senhadigitada);
-		
+			
 		comparacao = strcmp(senhadigitada, "admin");
-		
-		if(comparacao == 0) 
-		{
+
+		if(comparacao == 0)
+		{ 			
+			// Senha correta -> Entra no menu
 			system("cls");
-			for (laco=1;laco=1;)// forma de lupin para voltar o programa.
-				{
-				system("cls");
-	
-				setlocale(LC_ALL, "portuguese"); // definindo linguagem
-	
+			setlocale(LC_ALL, "portuguese"); // definindo linguagem
+				
+			// Looping do Menu
+			do {
 				printf( "###  cartório da ebac  ###\n\n" ); // inicio do menu
 				printf("escolha a opção desejada do menu:\n\n");
 				printf("\t1 - registrar nomes:\n");
@@ -143,30 +143,34 @@ int main()
 				switch(opcao)// inicio da seleçao.
 				{
 					case 1:
-					registro();
-					break;// break serve como um modo de espera ate ser inserido uma funçao.
+						registro();
+						break;// break serve como um modo de espera ate ser inserido uma funçao.
 					
 					case 2:
-					consulta();
-					break;
+						consulta();
+						break;
 			
 					case 3:
-					deletar();
-					break;
+						deletar();
+						break;
 			
 					case 4:
-					printf("obrigado por utilizar o sistema\n");
-					return 0;
-					break;
+						printf("obrigado por utilizar o sistema\n");
+						return 0;
+						break;
 			
 					default:
-					printf("essa opcao nao existe!\n");
-					system("pause");
-					break;		// fim da seleçao
+						printf("essa opcao nao existe!\n");
+						system("pause");
+						break;		// fim da seleçao
 				}
-			}
+			} while (opcao != 4);
 		}
 		else
-		printf("senha incorreta");
-	
+		{ 
+			printf("Senha incorreta! Tente novamente");
+			system("pause");
+			system("cls");
+		}
+	} while (comparacao != 0);
 }
